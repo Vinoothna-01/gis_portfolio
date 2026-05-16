@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_45df52ef37f39c9bc20dda0270b7aff5 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+<div style="position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+     z-index: 1000; background: white; padding: 10px 20px;
+     border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+     font-family: Arial; font-size: 16px; font-weight: bold; color: #333;">
+    🗺️ U.S. City Population Explorer
+</div>
+    
+<div style="position: fixed; bottom: 30px; left: 30px; z-index: 1000;
+     background: white; padding: 12px 16px; border-radius: 8px;
+     box-shadow: 0 2px 8px rgba(0,0,0,0.3); font-family: Arial; font-size: 13px;">
+    <b>Population Size</b><br>
+    <span style="color:green;">●</span> Small (&lt;500K)<br>
+    <span style="color:blue;">●</span> Medium (500K–1M)<br>
+    <span style="color:orange;">●</span> Large (1M–2M)<br>
+    <span style="color:red;">●</span> Major (2M+)
+</div>
+    
+            <div class="folium-map" id="map_45df52ef37f39c9bc20dda0270b7aff5" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_45df52ef37f39c9bc20dda0270b7aff5 = L.map(
+                "map_45df52ef37f39c9bc20dda0270b7aff5",
+                {
+                    center: [39.5, -98.35],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4cbc428cb7e324f004188eeae6c95e9f = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4cbc428cb7e324f004188eeae6c95e9f.addTo(map_45df52ef37f39c9bc20dda0270b7aff5);
+        
+    
+            var marker_cluster_62eba8082b1bff89446eb342ceaf114f = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_c70719bb327f6d63483b4c07265eb83e = L.circleMarker(
+                [40.7128, -74.006],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 33.347268, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_69b5acecff4c2dd75dbd4f1b52422e86 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_13fe9567a9b71b6e706c7668647a077c = $(`<div id="html_13fe9567a9b71b6e706c7668647a077c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">New York, NY</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 8,336,817<br>         <b>Category:</b> Major (2M+)<br>         <b>Coordinates:</b> (40.7128, -74.0060)     </div>     </div>`)[0];
+                popup_69b5acecff4c2dd75dbd4f1b52422e86.setContent(html_13fe9567a9b71b6e706c7668647a077c);
+            
+        
+
+        circle_marker_c70719bb327f6d63483b4c07265eb83e.bindPopup(popup_69b5acecff4c2dd75dbd4f1b52422e86)
+        ;
+
+        
+    
+    
+            circle_marker_c70719bb327f6d63483b4c07265eb83e.bindTooltip(
+                `<div>
+                     New York — 8.34M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dec3b72a48455a4412d6af5edc873105 = L.circleMarker(
+                [34.0522, -118.2437],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.918304, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_3198f1cba01ebd4f13d22b361bd54e8f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ff102cf54ecdc312e70bd91e88802149 = $(`<div id="html_ff102cf54ecdc312e70bd91e88802149" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Los Angeles, CA</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 3,979,576<br>         <b>Category:</b> Major (2M+)<br>         <b>Coordinates:</b> (34.0522, -118.2437)     </div>     </div>`)[0];
+                popup_3198f1cba01ebd4f13d22b361bd54e8f.setContent(html_ff102cf54ecdc312e70bd91e88802149);
+            
+        
+
+        circle_marker_dec3b72a48455a4412d6af5edc873105.bindPopup(popup_3198f1cba01ebd4f13d22b361bd54e8f)
+        ;
+
+        
+    
+    
+            circle_marker_dec3b72a48455a4412d6af5edc873105.bindTooltip(
+                `<div>
+                     Los Angeles — 3.98M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3406f300783aa843fa3e3c4b8a89c9d7 = L.circleMarker(
+                [41.8781, -87.6298],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.775904, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_5ddf2fd6f2c2083be54f1574283c5802 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_31744618448785136c1d6c7177d83db5 = $(`<div id="html_31744618448785136c1d6c7177d83db5" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Chicago, IL</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 2,693,976<br>         <b>Category:</b> Major (2M+)<br>         <b>Coordinates:</b> (41.8781, -87.6298)     </div>     </div>`)[0];
+                popup_5ddf2fd6f2c2083be54f1574283c5802.setContent(html_31744618448785136c1d6c7177d83db5);
+            
+        
+
+        circle_marker_3406f300783aa843fa3e3c4b8a89c9d7.bindPopup(popup_5ddf2fd6f2c2083be54f1574283c5802)
+        ;
+
+        
+    
+    
+            circle_marker_3406f300783aa843fa3e3c4b8a89c9d7.bindTooltip(
+                `<div>
+                     Chicago — 2.69M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b8bae8e4dbd02b7923bb4879e196b8b2 = L.circleMarker(
+                [29.7604, -95.3698],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.21832, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_ff0641730bffb7905d959236a81803f9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e8a4f9dcef881bf3e0d93a7b5d810aaa = $(`<div id="html_e8a4f9dcef881bf3e0d93a7b5d810aaa" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Houston, TX</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 2,304,580<br>         <b>Category:</b> Major (2M+)<br>         <b>Coordinates:</b> (29.7604, -95.3698)     </div>     </div>`)[0];
+                popup_ff0641730bffb7905d959236a81803f9.setContent(html_e8a4f9dcef881bf3e0d93a7b5d810aaa);
+            
+        
+
+        circle_marker_b8bae8e4dbd02b7923bb4879e196b8b2.bindPopup(popup_ff0641730bffb7905d959236a81803f9)
+        ;
+
+        
+    
+    
+            circle_marker_b8bae8e4dbd02b7923bb4879e196b8b2.bindTooltip(
+                `<div>
+                     Houston — 2.3M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_685b500626d45263a9d5c6dae0ea963e = L.circleMarker(
+                [33.4484, -112.074],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.432556, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_c29ebe0564aa6085add272d911ad5339 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a6b4b45b570cd8ed5be7b9337799eb6b = $(`<div id="html_a6b4b45b570cd8ed5be7b9337799eb6b" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Phoenix, AZ</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 1,608,139<br>         <b>Category:</b> Large (1M-2M)<br>         <b>Coordinates:</b> (33.4484, -112.0740)     </div>     </div>`)[0];
+                popup_c29ebe0564aa6085add272d911ad5339.setContent(html_a6b4b45b570cd8ed5be7b9337799eb6b);
+            
+        
+
+        circle_marker_685b500626d45263a9d5c6dae0ea963e.bindPopup(popup_c29ebe0564aa6085add272d911ad5339)
+        ;
+
+        
+    
+    
+            circle_marker_685b500626d45263a9d5c6dae0ea963e.bindTooltip(
+                `<div>
+                     Phoenix — 1.61M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_779e6fad6fc65e40c0a98da4d8d5e256 = L.circleMarker(
+                [39.9526, -75.1652],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.415188, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_9d0746463cc60e09d4dcc25a299ff989 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b5537513723b8e99b9d443dbabf4d781 = $(`<div id="html_b5537513723b8e99b9d443dbabf4d781" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Philadelphia, PA</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 1,603,797<br>         <b>Category:</b> Large (1M-2M)<br>         <b>Coordinates:</b> (39.9526, -75.1652)     </div>     </div>`)[0];
+                popup_9d0746463cc60e09d4dcc25a299ff989.setContent(html_b5537513723b8e99b9d443dbabf4d781);
+            
+        
+
+        circle_marker_779e6fad6fc65e40c0a98da4d8d5e256.bindPopup(popup_9d0746463cc60e09d4dcc25a299ff989)
+        ;
+
+        
+    
+    
+            circle_marker_779e6fad6fc65e40c0a98da4d8d5e256.bindTooltip(
+                `<div>
+                     Philadelphia — 1.6M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_901d0d03e079c72328ea7781310c594e = L.circleMarker(
+                [29.4241, -98.4936],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_b9deec985fd8faeb05db56140533dd7e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_78486c5fed35890b990dd12406b1dabe = $(`<div id="html_78486c5fed35890b990dd12406b1dabe" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">San Antonio, TX</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 1,434,625<br>         <b>Category:</b> Large (1M-2M)<br>         <b>Coordinates:</b> (29.4241, -98.4936)     </div>     </div>`)[0];
+                popup_b9deec985fd8faeb05db56140533dd7e.setContent(html_78486c5fed35890b990dd12406b1dabe);
+            
+        
+
+        circle_marker_901d0d03e079c72328ea7781310c594e.bindPopup(popup_b9deec985fd8faeb05db56140533dd7e)
+        ;
+
+        
+    
+    
+            circle_marker_901d0d03e079c72328ea7781310c594e.bindTooltip(
+                `<div>
+                     San Antonio — 1.43M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ae9463aa89aacab9c7a7b4b7cfc2667 = L.circleMarker(
+                [32.7157, -117.1611],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_aa97d22f849baf1823a40f122c708c8a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8e1638c9c1b44f54ae2cd0b66f7c443d = $(`<div id="html_8e1638c9c1b44f54ae2cd0b66f7c443d" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">San Diego, CA</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 1,386,932<br>         <b>Category:</b> Large (1M-2M)<br>         <b>Coordinates:</b> (32.7157, -117.1611)     </div>     </div>`)[0];
+                popup_aa97d22f849baf1823a40f122c708c8a.setContent(html_8e1638c9c1b44f54ae2cd0b66f7c443d);
+            
+        
+
+        circle_marker_8ae9463aa89aacab9c7a7b4b7cfc2667.bindPopup(popup_aa97d22f849baf1823a40f122c708c8a)
+        ;
+
+        
+    
+    
+            circle_marker_8ae9463aa89aacab9c7a7b4b7cfc2667.bindTooltip(
+                `<div>
+                     San Diego — 1.39M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_35915f50093d85ecd5440c9044dedb17 = L.circleMarker(
+                [32.7767, -96.797],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_422b61c3b158f029c644ca046ef570e9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_678c1fef81318c11fe97845626e42161 = $(`<div id="html_678c1fef81318c11fe97845626e42161" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Dallas, TX</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 1,304,379<br>         <b>Category:</b> Large (1M-2M)<br>         <b>Coordinates:</b> (32.7767, -96.7970)     </div>     </div>`)[0];
+                popup_422b61c3b158f029c644ca046ef570e9.setContent(html_678c1fef81318c11fe97845626e42161);
+            
+        
+
+        circle_marker_35915f50093d85ecd5440c9044dedb17.bindPopup(popup_422b61c3b158f029c644ca046ef570e9)
+        ;
+
+        
+    
+    
+            circle_marker_35915f50093d85ecd5440c9044dedb17.bindTooltip(
+                `<div>
+                     Dallas — 1.3M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cfe3d8db1d35ca412981172ecb13de71 = L.circleMarker(
+                [37.3382, -121.8863],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_3bbc3d2289ef65d2b379a34a2793996b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_160a40cd12c1b7b07e8fd90fa4213418 = $(`<div id="html_160a40cd12c1b7b07e8fd90fa4213418" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">San Jose, CA</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 1,013,240<br>         <b>Category:</b> Large (1M-2M)<br>         <b>Coordinates:</b> (37.3382, -121.8863)     </div>     </div>`)[0];
+                popup_3bbc3d2289ef65d2b379a34a2793996b.setContent(html_160a40cd12c1b7b07e8fd90fa4213418);
+            
+        
+
+        circle_marker_cfe3d8db1d35ca412981172ecb13de71.bindPopup(popup_3bbc3d2289ef65d2b379a34a2793996b)
+        ;
+
+        
+    
+    
+            circle_marker_cfe3d8db1d35ca412981172ecb13de71.bindTooltip(
+                `<div>
+                     San Jose — 1.01M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0586157e23379d37fe835ad728d74c24 = L.circleMarker(
+                [30.2672, -97.7431],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_6828cd82f388ba32ed5cdc7394f33537 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d6492d5d17949c50e58e96c869dff0da = $(`<div id="html_d6492d5d17949c50e58e96c869dff0da" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Austin, TX</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 978,908<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (30.2672, -97.7431)     </div>     </div>`)[0];
+                popup_6828cd82f388ba32ed5cdc7394f33537.setContent(html_d6492d5d17949c50e58e96c869dff0da);
+            
+        
+
+        circle_marker_0586157e23379d37fe835ad728d74c24.bindPopup(popup_6828cd82f388ba32ed5cdc7394f33537)
+        ;
+
+        
+    
+    
+            circle_marker_0586157e23379d37fe835ad728d74c24.bindTooltip(
+                `<div>
+                     Austin — 0.98M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_065647a210fa893550e60a2771f9ba95 = L.circleMarker(
+                [30.3322, -81.6557],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_abcc2a0edece2c61fd449e4c56c7b15d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0f2bdd8a3195d488b4732bbee4699a06 = $(`<div id="html_0f2bdd8a3195d488b4732bbee4699a06" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Jacksonville, FL</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 949,611<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (30.3322, -81.6557)     </div>     </div>`)[0];
+                popup_abcc2a0edece2c61fd449e4c56c7b15d.setContent(html_0f2bdd8a3195d488b4732bbee4699a06);
+            
+        
+
+        circle_marker_065647a210fa893550e60a2771f9ba95.bindPopup(popup_abcc2a0edece2c61fd449e4c56c7b15d)
+        ;
+
+        
+    
+    
+            circle_marker_065647a210fa893550e60a2771f9ba95.bindTooltip(
+                `<div>
+                     Jacksonville — 0.95M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_138480814975d02b78fcf7e774d041a8 = L.circleMarker(
+                [32.7555, -97.3308],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_4356ee07a00d01241c5f9157e230001f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_13badf6a94771a394bdb06af229ec2a3 = $(`<div id="html_13badf6a94771a394bdb06af229ec2a3" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Fort Worth, TX</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 918,915<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (32.7555, -97.3308)     </div>     </div>`)[0];
+                popup_4356ee07a00d01241c5f9157e230001f.setContent(html_13badf6a94771a394bdb06af229ec2a3);
+            
+        
+
+        circle_marker_138480814975d02b78fcf7e774d041a8.bindPopup(popup_4356ee07a00d01241c5f9157e230001f)
+        ;
+
+        
+    
+    
+            circle_marker_138480814975d02b78fcf7e774d041a8.bindTooltip(
+                `<div>
+                     Fort Worth — 0.92M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_097ef2a23f412fb6d2d49e195dadf24c = L.circleMarker(
+                [39.9612, -82.9988],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_1eb121d2daeb5fc8c70370f3f19f23fd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2dbc3e2cfd487fdcf4d4b3f3f05e6742 = $(`<div id="html_2dbc3e2cfd487fdcf4d4b3f3f05e6742" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Columbus, OH</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 905,748<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (39.9612, -82.9988)     </div>     </div>`)[0];
+                popup_1eb121d2daeb5fc8c70370f3f19f23fd.setContent(html_2dbc3e2cfd487fdcf4d4b3f3f05e6742);
+            
+        
+
+        circle_marker_097ef2a23f412fb6d2d49e195dadf24c.bindPopup(popup_1eb121d2daeb5fc8c70370f3f19f23fd)
+        ;
+
+        
+    
+    
+            circle_marker_097ef2a23f412fb6d2d49e195dadf24c.bindTooltip(
+                `<div>
+                     Columbus — 0.91M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac69d3000230004cde2f579f0d4279ad = L.circleMarker(
+                [35.2271, -80.8431],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_93d7cc456dc00883e25175ba1fea9aac = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_57353fa97394d3f5933a1b0df21494dd = $(`<div id="html_57353fa97394d3f5933a1b0df21494dd" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Charlotte, NC</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 885,708<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (35.2271, -80.8431)     </div>     </div>`)[0];
+                popup_93d7cc456dc00883e25175ba1fea9aac.setContent(html_57353fa97394d3f5933a1b0df21494dd);
+            
+        
+
+        circle_marker_ac69d3000230004cde2f579f0d4279ad.bindPopup(popup_93d7cc456dc00883e25175ba1fea9aac)
+        ;
+
+        
+    
+    
+            circle_marker_ac69d3000230004cde2f579f0d4279ad.bindTooltip(
+                `<div>
+                     Charlotte — 0.89M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3d39a3dce27d6c4291bef8772b3108a = L.circleMarker(
+                [39.7684, -86.1581],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_8cbcf7a717c43a3c1c36e3bf34d7913a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9fcd82e546852a28689426288243bee0 = $(`<div id="html_9fcd82e546852a28689426288243bee0" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Indianapolis, IN</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 887,642<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (39.7684, -86.1581)     </div>     </div>`)[0];
+                popup_8cbcf7a717c43a3c1c36e3bf34d7913a.setContent(html_9fcd82e546852a28689426288243bee0);
+            
+        
+
+        circle_marker_a3d39a3dce27d6c4291bef8772b3108a.bindPopup(popup_8cbcf7a717c43a3c1c36e3bf34d7913a)
+        ;
+
+        
+    
+    
+            circle_marker_a3d39a3dce27d6c4291bef8772b3108a.bindTooltip(
+                `<div>
+                     Indianapolis — 0.89M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8aa1c29d70f20d617999a2227215b299 = L.circleMarker(
+                [37.7749, -122.4194],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_2091d744fbc4b3323794ca349ff3c94b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2a1dc68a0ad26b5dc84bd9deec9c9573 = $(`<div id="html_2a1dc68a0ad26b5dc84bd9deec9c9573" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">San Francisco, CA</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 873,965<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (37.7749, -122.4194)     </div>     </div>`)[0];
+                popup_2091d744fbc4b3323794ca349ff3c94b.setContent(html_2a1dc68a0ad26b5dc84bd9deec9c9573);
+            
+        
+
+        circle_marker_8aa1c29d70f20d617999a2227215b299.bindPopup(popup_2091d744fbc4b3323794ca349ff3c94b)
+        ;
+
+        
+    
+    
+            circle_marker_8aa1c29d70f20d617999a2227215b299.bindTooltip(
+                `<div>
+                     San Francisco — 0.87M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6068e61d965ca8e8f8ca6fa9c32f4a30 = L.circleMarker(
+                [47.6062, -122.3321],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_43eda040672a0690874abdc9d6026fd5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_599d2d691d2866de9cba20fecb45b0de = $(`<div id="html_599d2d691d2866de9cba20fecb45b0de" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Seattle, WA</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 737,255<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (47.6062, -122.3321)     </div>     </div>`)[0];
+                popup_43eda040672a0690874abdc9d6026fd5.setContent(html_599d2d691d2866de9cba20fecb45b0de);
+            
+        
+
+        circle_marker_6068e61d965ca8e8f8ca6fa9c32f4a30.bindPopup(popup_43eda040672a0690874abdc9d6026fd5)
+        ;
+
+        
+    
+    
+            circle_marker_6068e61d965ca8e8f8ca6fa9c32f4a30.bindTooltip(
+                `<div>
+                     Seattle — 0.74M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f6e388352c56b155027f57fb5881e198 = L.circleMarker(
+                [39.7392, -104.9903],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_6ea91b897b50ee938988397fc91475c4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0585bbc4ce2a5c13169b794a862f4e89 = $(`<div id="html_0585bbc4ce2a5c13169b794a862f4e89" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Denver, CO</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 715,522<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (39.7392, -104.9903)     </div>     </div>`)[0];
+                popup_6ea91b897b50ee938988397fc91475c4.setContent(html_0585bbc4ce2a5c13169b794a862f4e89);
+            
+        
+
+        circle_marker_f6e388352c56b155027f57fb5881e198.bindPopup(popup_6ea91b897b50ee938988397fc91475c4)
+        ;
+
+        
+    
+    
+            circle_marker_f6e388352c56b155027f57fb5881e198.bindTooltip(
+                `<div>
+                     Denver — 0.72M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81791a2a1a0c7358715aeb16aa202f15 = L.circleMarker(
+                [36.1627, -86.7816],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_24bedbe7160611614ac3a003b393c851 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c4cfb5d7d757ae97943bdd4097538836 = $(`<div id="html_c4cfb5d7d757ae97943bdd4097538836" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Nashville, TN</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 689,447<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (36.1627, -86.7816)     </div>     </div>`)[0];
+                popup_24bedbe7160611614ac3a003b393c851.setContent(html_c4cfb5d7d757ae97943bdd4097538836);
+            
+        
+
+        circle_marker_81791a2a1a0c7358715aeb16aa202f15.bindPopup(popup_24bedbe7160611614ac3a003b393c851)
+        ;
+
+        
+    
+    
+            circle_marker_81791a2a1a0c7358715aeb16aa202f15.bindTooltip(
+                `<div>
+                     Nashville — 0.69M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7c6488ae5b1b625d5bbb36b71f33647 = L.circleMarker(
+                [33.749, -84.388],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_2c2fe3a1767423d426ff1b968530ad1a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_281b1373d4714029b73b1b324b1a98be = $(`<div id="html_281b1373d4714029b73b1b324b1a98be" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Atlanta, GA</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 498,715<br>         <b>Category:</b> Small (<500K)<br>         <b>Coordinates:</b> (33.7490, -84.3880)     </div>     </div>`)[0];
+                popup_2c2fe3a1767423d426ff1b968530ad1a.setContent(html_281b1373d4714029b73b1b324b1a98be);
+            
+        
+
+        circle_marker_e7c6488ae5b1b625d5bbb36b71f33647.bindPopup(popup_2c2fe3a1767423d426ff1b968530ad1a)
+        ;
+
+        
+    
+    
+            circle_marker_e7c6488ae5b1b625d5bbb36b71f33647.bindTooltip(
+                `<div>
+                     Atlanta — 0.5M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_28e2a08973a8a6b00237c43593a5d7b8 = L.circleMarker(
+                [25.7617, -80.1918],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_027cc0e6f4ca6b83275679d7d1692cd8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0403224b5b41264361ba2b7a65d8e72c = $(`<div id="html_0403224b5b41264361ba2b7a65d8e72c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Miami, FL</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 467,963<br>         <b>Category:</b> Small (<500K)<br>         <b>Coordinates:</b> (25.7617, -80.1918)     </div>     </div>`)[0];
+                popup_027cc0e6f4ca6b83275679d7d1692cd8.setContent(html_0403224b5b41264361ba2b7a65d8e72c);
+            
+        
+
+        circle_marker_28e2a08973a8a6b00237c43593a5d7b8.bindPopup(popup_027cc0e6f4ca6b83275679d7d1692cd8)
+        ;
+
+        
+    
+    
+            circle_marker_28e2a08973a8a6b00237c43593a5d7b8.bindTooltip(
+                `<div>
+                     Miami — 0.47M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6227b2cade1009dfeff3ff5bc5b91227 = L.circleMarker(
+                [44.9778, -93.265],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_8efe590a1985b65b901ab910ad982ff2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e80e52ce7ca96fff5ebf871276a1d42c = $(`<div id="html_e80e52ce7ca96fff5ebf871276a1d42c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Minneapolis, MN</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 429,954<br>         <b>Category:</b> Small (<500K)<br>         <b>Coordinates:</b> (44.9778, -93.2650)     </div>     </div>`)[0];
+                popup_8efe590a1985b65b901ab910ad982ff2.setContent(html_e80e52ce7ca96fff5ebf871276a1d42c);
+            
+        
+
+        circle_marker_6227b2cade1009dfeff3ff5bc5b91227.bindPopup(popup_8efe590a1985b65b901ab910ad982ff2)
+        ;
+
+        
+    
+    
+            circle_marker_6227b2cade1009dfeff3ff5bc5b91227.bindTooltip(
+                `<div>
+                     Minneapolis — 0.43M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_178b4df3fa1c11fdd122818efd8dde2d = L.circleMarker(
+                [45.5051, -122.675],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_392dcdef2ca2c2c4a05c3ca123b2c09c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3de08bc3212dffaeb6c2d424523682a6 = $(`<div id="html_3de08bc3212dffaeb6c2d424523682a6" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Portland, OR</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 652,503<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (45.5051, -122.6750)     </div>     </div>`)[0];
+                popup_392dcdef2ca2c2c4a05c3ca123b2c09c.setContent(html_3de08bc3212dffaeb6c2d424523682a6);
+            
+        
+
+        circle_marker_178b4df3fa1c11fdd122818efd8dde2d.bindPopup(popup_392dcdef2ca2c2c4a05c3ca123b2c09c)
+        ;
+
+        
+    
+    
+            circle_marker_178b4df3fa1c11fdd122818efd8dde2d.bindTooltip(
+                `<div>
+                     Portland — 0.65M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1003086e15571c40a606d7e647b1ffa3 = L.circleMarker(
+                [36.1699, -115.1398],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(marker_cluster_62eba8082b1bff89446eb342ceaf114f);
+        
+    
+        var popup_9019a8f374833831191f5119c70e15f0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e99f233e706f61c94c0db6bcff6a6937 = $(`<div id="html_e99f233e706f61c94c0db6bcff6a6937" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; min-width: 180px;">         <h4 style="margin:0; color:#2c3e50;">Las Vegas, NV</h4>         <hr style="margin:5px 0;">         <b>Population:</b> 641,903<br>         <b>Category:</b> Medium (500K-1M)<br>         <b>Coordinates:</b> (36.1699, -115.1398)     </div>     </div>`)[0];
+                popup_9019a8f374833831191f5119c70e15f0.setContent(html_e99f233e706f61c94c0db6bcff6a6937);
+            
+        
+
+        circle_marker_1003086e15571c40a606d7e647b1ffa3.bindPopup(popup_9019a8f374833831191f5119c70e15f0)
+        ;
+
+        
+    
+    
+            circle_marker_1003086e15571c40a606d7e647b1ffa3.bindTooltip(
+                `<div>
+                     Las Vegas — 0.64M people
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            marker_cluster_62eba8082b1bff89446eb342ceaf114f.addTo(map_45df52ef37f39c9bc20dda0270b7aff5);
+        
+    
+            var heat_map_3af1c23cfbd4ab62b6a97ffa7b6f6914 = L.heatLayer(
+                [[40.7128, -74.006, 8336817], [34.0522, -118.2437, 3979576], [41.8781, -87.6298, 2693976], [29.7604, -95.3698, 2304580], [33.4484, -112.074, 1608139], [39.9526, -75.1652, 1603797], [29.4241, -98.4936, 1434625], [32.7157, -117.1611, 1386932], [32.7767, -96.797, 1304379], [37.3382, -121.8863, 1013240], [30.2672, -97.7431, 978908], [30.3322, -81.6557, 949611], [32.7555, -97.3308, 918915], [39.9612, -82.9988, 905748], [35.2271, -80.8431, 885708], [39.7684, -86.1581, 887642], [37.7749, -122.4194, 873965], [47.6062, -122.3321, 737255], [39.7392, -104.9903, 715522], [36.1627, -86.7816, 689447], [33.749, -84.388, 498715], [25.7617, -80.1918, 467963], [44.9778, -93.265, 429954], [45.5051, -122.675, 652503], [36.1699, -115.1398, 641903]],
+                {
+  "minOpacity": 0.3,
+  "maxZoom": 18,
+  "radius": 40,
+  "blur": 25,
+}
+            );
+        
+    
+            heat_map_3af1c23cfbd4ab62b6a97ffa7b6f6914.addTo(map_45df52ef37f39c9bc20dda0270b7aff5);
+        
+    
+            var layer_control_920d0a525ea33ad6918c74833198b11d_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_4cbc428cb7e324f004188eeae6c95e9f,
+                },
+                overlays :  {
+                    "City Markers" : marker_cluster_62eba8082b1bff89446eb342ceaf114f,
+                    "Population Heatmap" : heat_map_3af1c23cfbd4ab62b6a97ffa7b6f6914,
+                },
+            };
+            let layer_control_920d0a525ea33ad6918c74833198b11d = L.control.layers(
+                layer_control_920d0a525ea33ad6918c74833198b11d_layers.base_layers,
+                layer_control_920d0a525ea33ad6918c74833198b11d_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_45df52ef37f39c9bc20dda0270b7aff5);
+
+        
+</script>
+</html>
