@@ -4,14 +4,14 @@ An interactive GIS web map built with **Python** and **Folium** that visualizes 
 
 ---
 
-## 📸 Features
+##  Features
 
-- 🔵 **Interactive Circle Markers** — sized and color-coded by population category
-- 🔥 **Population Heatmap Layer** — visualize density across the U.S.
-- 📍 **Marker Clustering** — auto-groups nearby cities at lower zoom levels
-- 🪟 **Popup Info Cards** — click any city to see population, category & coordinates
-- 🗂️ **Layer Control** — toggle between markers and heatmap
-- 📊 **Summary Statistics** — printed in terminal on run
+-  **Interactive Circle Markers** — sized and color-coded by population category
+-  **Population Heatmap Layer** — visualize density across the U.S.
+-  **Marker Clustering** — auto-groups nearby cities at lower zoom levels
+-  **Popup Info Cards** — click any city to see population, category & coordinates
+-  **Layer Control** — toggle between markers and heatmap
+-  **Summary Statistics** — printed in terminal on run
 
 ---
 
@@ -26,7 +26,7 @@ An interactive GIS web map built with **Python** and **Folium** that visualizes 
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repo
 ```bash
@@ -65,7 +65,7 @@ gis-portfolio/
 
 ---
 
-## 📊 Dataset
+##  Dataset
 
 Built-in dataset of **25 major U.S. cities** with:
 - City name & state
@@ -82,7 +82,7 @@ Built-in dataset of **25 major U.S. cities** with:
 
 ---
 
-## 🔮 Future Improvements
+##Future Improvements
 
 - [ ] Pull live data from U.S. Census Bureau API
 - [ ] Add choropleth layer using state-level GeoJSON
@@ -92,11 +92,7 @@ Built-in dataset of **25 major U.S. cities** with:
 
 ---
 
-## 👤 Author
 
-**[Your Name]**  
-[Your GitHub Profile](https://github.com/YOUR_USERNAME)  
-[Your LinkedIn](https://linkedin.com/in/YOUR_USERNAME)
 
 ---
 
